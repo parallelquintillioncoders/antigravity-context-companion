@@ -1,0 +1,27 @@
+{
+  "name": "antigravity-context-companion",
+  "version": "0.1.0",
+  "description": "Local-first project context index, dashboard and MCP server for Antigravity",
+  "license": "MIT",
+  "main": "bin/acc.js",
+  "bin": {
+    "acc": "bin/acc.js"
+  },
+  "files": [
+    "bin/",
+    "acc_bundle.zip.b64",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "antigravity",
+    "mcp",
+    "context",
+    "code-indexer",
+    "developer-tools"
+  ],
+  "preferGlobal": true
+}
