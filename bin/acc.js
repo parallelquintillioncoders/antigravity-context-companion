@@ -43,6 +43,12 @@ if (!fs.existsSync(path.join(sourceRoot, "acc", "cli.py"))) {
   run(pythonInVenv, ["-m","pip","install","--upgrade","pip"]);
   run(pythonInVenv, ["-m","pip","install","mcp>=1.26,<2","fastapi>=0.115","uvicorn[standard]>=0.30","watchdog>=5.0"]);
 }
+if (!fs.existsSync(path.join(venvDir, ".acc-engine-installed"))) {
+  console.log("ACC: installing engine module into isolated Python environment...");
+  const sourceEscaped = sourceRoot.replace(/\\/g,"\\\\");
+  const installCode = "import pathlib,sysconfig,shutil; src=pathlib.Path(r'" + sourceEscaped + "')/'acc'; dst=pathlib.Path(sysconfig.get_paths()['purelib'])/'acc'; shutil.copytree(src,dst,dirs_exist_ok=True); pathlib.Path(r'" + path.join(venvDir, ".acc-engine-installed").replace(/\\/g,"\\\\") + "').touch()";
+  run(pythonInVenv, ["-c",installCode]);
+}
 const env = { ...process.env, PYTHONPATH: [sourceRoot, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) };
 const args = ["-m","acc.cli",...(process.argv.slice(2).length ? process.argv.slice(2) : ["--help"])];
 const result = spawnSync(pythonInVenv,args,{stdio:"inherit",env});
